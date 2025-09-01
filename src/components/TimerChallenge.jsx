@@ -12,7 +12,9 @@ export function TimerChallenge({title, targetTime}) {
 
     timer.current = setTimeout(() => {
       setTimerExpired(true);
-      dialog.current.showModal();
+      setTimeout(() => {
+        dialog.current.showModal();
+      }, 100);
     }, 1000 * targetTime);
   }
 
