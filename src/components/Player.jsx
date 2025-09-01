@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { TimerChallenge } from "./TimerChallenge";
 
 export default function Player() {
   const playerName = useRef();
@@ -15,6 +16,11 @@ export default function Player() {
         <input type="text" ref={playerName}/>
         <button onClick={onSubmit}>Set enteredInputName</button>
       </p>
+
+      <TimerChallenge title="1 Second Challenge" targetTime={1} />
+      <TimerChallenge title="5 Second Challenge" targetTime={5} />
+      <TimerChallenge title="10 Second Challenge" targetTime={10} />
+      <TimerChallenge title="15 Second Challenge" targetTime={15} />
     </section>
   );
 }
