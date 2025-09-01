@@ -3,14 +3,16 @@ import ResultModal from './ResultModal.jsx';
 
 export function TimerChallenge({title, targetTime}) {
   const [timerStarted, setTimerStarted] = useState(false);
-  const [TimerExpired, setTimerExpired] = useState(false);
+  const [timerExpired, setTimerExpired] = useState(false);
   const timer = useRef();
+  const dialog = useRef();
 
   function handleStart() {
     setTimerStarted(true);
 
     timer.current = setTimeout(() => {
       setTimerExpired(true);
+      dialog.current.showModal();
     }, 1000 * targetTime);
   }
 
@@ -20,7 +22,7 @@ export function TimerChallenge({title, targetTime}) {
 
   return (
     <>
-      {TimerExpired && <ResultModal targetTime={targetTime} result="lost" />}
+      {timerExpired && <ResultModal ref={dialog} targetTime={targetTime} result="lost" />}
       <section className='challenge'>
         <h2>{title}</h2>
         <p className='challenge-time'>
