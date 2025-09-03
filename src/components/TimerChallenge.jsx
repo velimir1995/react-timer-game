@@ -2,41 +2,44 @@ import { useState, useRef } from 'react';
 import ResultModal from './ResultModal.jsx';
 
 export function TimerChallenge({title, targetTime}) {
-  const [timerStarted, setTimerStarted] = useState(false);
-  const [timerExpired, setTimerExpired] = useState(false);
+  const [timeRemaining, setTimeRemaining] = useState(targetTime * 1000);
   const timer = useRef();
   const dialog = useRef();
 
-  function handleStart() {
-    setTimerStarted(true);
+  const timerisActive = timeRemaining < targetTime * 1000 && timeRemaining > 0;
 
-    timer.current = setTimeout(() => {
-      setTimerExpired(true);
-      setTimeout(() => {
-        dialog.current.open();
-      }, 300);
-    }, 1000 * targetTime);
+  if (timeRemaining <= 0) {
+    clearInterval(timer.current);
+    setTimeRemaining(targetTime * 1000);
+    dialog.current.open();
+  }
+
+  function handleStart() {
+    timer.current = setInterval(() => {
+      setTimeRemaining((prevTime) => prevTime - 10);
+    }, 10);
   }
 
   function handleStop() {
-    clearTimeout(timer.current);
+    dialog.current.open();
+    clearInterval(timer.current);
   }
 
   return (
     <>
-      {timerExpired && <ResultModal ref={dialog} targetTime={targetTime} result="lost" />}
+      {<ResultModal ref={dialog} targetTime={targetTime} result="lost" />}
       <section className='challenge'>
         <h2>{title}</h2>
         <p className='challenge-time'>
           {targetTime} second{targetTime > `1` ? 's' : ''}
         </p>
         <p>
-          <button onClick={timerStarted ? handleStop : handleStart}>
-            {timerStarted ? 'Stop' : 'Start'} Challenge
+          <button onClick={timerisActive ? handleStop : handleStart}>
+            {timerisActive ? 'Stop' : 'Start'} Challenge
           </button>
         </p>
-        <p className={ timerStarted ? 'active' : undefined }>
-          {timerStarted ? 'Time is running...' : 'Timer inactive'}
+        <p className={ timerisActive ? 'active' : undefined }>
+          {timerisActive ? 'Time is running...' : 'Timer inactive'}
         </p>
       </section>
     </>
